@@ -1,0 +1,225 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Mango Snap — Photobooth</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,wght@0,400;0,600;0,700;1,300;1,400;1,500&family=Instrument+Sans:wght@400;500;600&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="theme.css">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+  <div class="grain"></div>
+
+  <!-- curtain transition overlay, used when moving between screens -->
+  <div id="curtain" class="curtain" aria-hidden="true">
+    <div class="curtain__panel curtain__panel--left"></div>
+    <div class="curtain__panel curtain__panel--right"></div>
+  </div>
+
+  <!-- ============ SCREEN 1 — LANDING (the booth front) ============ -->
+  <section id="screen-landing" class="screen screen--active">
+    <div class="hero-booth">
+      <div class="hero-booth__copy">
+        <p class="hero-booth__eyebrow">Hi girly,</p>
+        <h1 class="hero-booth__title">You look hot today.<br>Let&rsquo;s take some photos.</h1>
+      </div>
+
+      <div class="hero-booth__stage">
+        <div class="hero-booth__photo-wrap">
+          <img
+            class="hero-booth__image"
+            src="booth-hero.png"
+            alt="A mango-yellow photobooth with an open curtain and a stool inside, ready to step into"
+          >
+          <button class="feature-board" id="feature-board" aria-label="See featured photobooth photos">
+            <img class="feature-board__item" src="feature-1.jpg" alt="Featured photostrip 1" style="--r: -6deg; --l: 12%; --t: 30%;">
+            <img class="feature-board__item" src="feature-2.jpg" alt="Featured photostrip 2" style="--r: 6deg; --l: 46%; --t: 32%;">
+            <img class="feature-board__item" src="feature-3.jpg" alt="Featured photostrip 3" style="--r: -3deg; --l: 28%; --t: 42%;">
+          </button>
+        </div>
+        <button id="btn-start" class="btn btn--cta">
+          <span>Step into the photobooth</span>
+        </button>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ FEATURE PHOTOS LIGHTBOX ============ -->
+  <div class="lightbox" id="feature-lightbox" aria-hidden="true">
+    <button class="lightbox__close" id="feature-lightbox-close" aria-label="Close">&times;</button>
+    <div class="lightbox__grid">
+      <img src="feature-1.jpg" alt="Featured photostrip 1">
+      <img src="feature-2.jpg" alt="Featured photostrip 2">
+      <img src="feature-3.jpg" alt="Featured photostrip 3">
+    </div>
+  </div>
+
+  <!-- ============ SCREEN 2 — CHOOSE YOUR FRAME ============ -->
+  <section id="screen-frame" class="screen">
+    <div class="frame-page">
+      <button id="btn-back-frame" class="camera-page__cancel">Cancel</button>
+
+      <p class="frame-page__title">Choose your frame</p>
+
+      <div class="frame-carousel">
+        <button id="frame-prev" class="frame-carousel__arrow" aria-label="Previous frame">&lsaquo;</button>
+
+        <div class="frame-carousel__card-wrap">
+          <div class="frame-carousel__card" id="frame-preview"></div>
+        </div>
+
+        <button id="frame-next" class="frame-carousel__arrow" aria-label="Next frame">&rsaquo;</button>
+      </div>
+
+      <button id="btn-choose-frame" class="btn btn--cta btn--cta-inline">
+        <span>Let's take pictures</span>
+      </button>
+    </div>
+  </section>
+
+  <!-- ============ SCREEN 3 — CAMERA / GET READY ============ -->
+  <section id="screen-camera" class="screen">
+    <div class="camera-page">
+      <button id="btn-back-1" class="camera-page__cancel">Cancel</button>
+
+      <p class="camera-page__quote">You look good<br>(on camera :x)</p>
+
+      <div class="camera-stage">
+        <div class="camera-stage__box camera-stage__box--white">
+          <video id="video" autoplay playsinline muted disablePictureInPicture disableRemotePlayback x-webkit-airplay="deny" controlsList="nodownload noplaybackrate nofullscreen"></video>
+          <canvas id="preview-canvas" class="preview-canvas"></canvas>
+          <div id="camera-placeholder" class="camera-stage__placeholder">
+            <p>Allow camera access to see yourself here</p>
+          </div>
+          <div id="countdown" class="countdown" aria-live="polite"></div>
+          <div id="flash" class="flash"></div>
+          <button type="button" id="btn-glow" class="glow-toggle" aria-pressed="false" aria-label="Toggle screen light">
+            <span class="glow-toggle__icon">&#128161;</span>
+          </button>
+        </div>
+      </div>
+
+      <div class="filter-picker">
+        <p class="filter-picker__label">pick your favorite look &hearts;</p>
+        <div class="filter-picker__swatches" id="filter-swatches">
+          <button type="button" class="filter-swatch filter-swatch--selected" data-filter="original">
+            <span class="filter-swatch__chip" style="background:#F5B731"></span>
+            <span class="filter-swatch__name">Original</span>
+          </button>
+          <button type="button" class="filter-swatch" data-filter="bw">
+            <span class="filter-swatch__chip" style="background:#000000"></span>
+            <span class="filter-swatch__name">BnW</span>
+          </button>
+          <button type="button" class="filter-swatch" data-filter="ricoh">
+            <span class="filter-swatch__chip" style="background:#A9E185"></span>
+            <span class="filter-swatch__name">Ricoh film</span>
+          </button>
+        </div>
+      </div>
+
+      <p id="camera-status" class="camera-page__status">Waiting for your camera…</p>
+      <button id="btn-capture" class="btn btn--cta btn--cta-inline" disabled>
+        <span>Start the countdown</span>
+      </button>
+    </div>
+  </section>
+
+  <!-- ============ SCREEN 4 — PRINTING / SLIDING OUT ============ -->
+  <section id="screen-print" class="screen">
+    <div class="print-page">
+      <button id="btn-back-print" class="camera-page__cancel">Cancel</button>
+
+      <div class="print-machine">
+        <div class="print-plaque">
+          <span class="print-plaque__rivets">
+            <span class="print-plaque__rivet"></span>
+            <span class="print-plaque__rivet"></span>
+          </span>
+          <p class="print-plaque__text">Photos ready<br><span id="print-countdown">in 3 2 1..</span></p>
+          <span class="print-plaque__rivets">
+            <span class="print-plaque__rivet"></span>
+            <span class="print-plaque__rivet"></span>
+          </span>
+        </div>
+
+        <div class="print-slot">
+          <div class="print-slot__opening">
+            <canvas id="canvas-slide" class="print-slot__strip"></canvas>
+          </div>
+        </div>
+
+        <p class="print-page__side-text">wait&hellip;you ATE :x</p>
+      </div>
+
+      <button id="btn-pickup" class="btn btn--cta btn--cta-inline" disabled>
+        <span>Pick up</span>
+      </button>
+    </div>
+  </section>
+
+  <!-- ============ SCREEN 5 — PICK UP (final photostrip) ============ -->
+  <section id="screen-pickup" class="screen">
+    <div class="pickup-page">
+      <button id="btn-back-pickup" class="camera-page__cancel">Cancel</button>
+
+      <p class="pickup-page__title">Your perfect photostrip :x</p>
+
+      <div class="pickup-page__body">
+        <div class="pickup-page__scene-wrap">
+          <div class="pickup-page__scene" id="pickup-scene">
+            <img class="pickup-page__scene-bg" id="pickup-scene-bg" src="bg-cream.jpg" alt="">
+            <div class="pickup-page__card">
+              <canvas id="canvas-final"></canvas>
+            </div>
+          </div>
+        </div>
+
+        <div class="bg-picker" id="bg-picker">
+          <button type="button" class="bg-swatch" data-bg="matcha" data-file="bg-matcha.jpg">
+            <span class="bg-swatch__chip" style="background:#5C6413"></span>
+            <span class="bg-swatch__name">Matcha</span>
+          </button>
+          <button type="button" class="bg-swatch" data-bg="star" data-file="bg-star.jpg">
+            <span class="bg-swatch__chip" style="background:#2C1B0E"></span>
+            <span class="bg-swatch__name">Star</span>
+          </button>
+          <button type="button" class="bg-swatch" data-bg="black" data-file="bg-black.jpg">
+            <span class="bg-swatch__chip" style="background:#0B0E13"></span>
+            <span class="bg-swatch__name">Black</span>
+          </button>
+          <button type="button" class="bg-swatch bg-swatch--selected" data-bg="cream" data-file="bg-cream.jpg">
+            <span class="bg-swatch__chip" style="background:#D8C9AE"></span>
+            <span class="bg-swatch__name">Cream</span>
+          </button>
+
+          <div class="pickup-page__tag">
+            <p class="pickup-page__tag-text">Caught a cute one?<br>Tag me on IG! &#127882; @xoaiixinh_</p>
+            <svg class="pickup-page__tag-arrow" viewBox="0 0 70 50" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+              <path d="M62 8C48 10 28 18 12 38" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"/>
+              <path d="M12 38L20 34M12 38L16 27" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
+          </div>
+        </div>
+      </div>
+
+      <div class="pickup-page__actions">
+        <button id="btn-download" class="btn btn--cta btn--cta-inline">
+          <span>Download</span>
+        </button>
+        <button id="btn-retake" class="btn btn--cta btn--cta-inline">
+          <span>Take another</span>
+        </button>
+      </div>
+    </div>
+  </section>
+
+  <!-- hidden working canvas for individual captured frames -->
+  <canvas id="canvas-capture" style="display:none;"></canvas>
+
+  <script src="script.js"></script>
+</body>
+</html>

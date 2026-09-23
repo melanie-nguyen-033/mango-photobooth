@@ -1,0 +1,74 @@
+/* ============================================================
+   MANGO SNAP — DESIGN TOKENS
+   ============================================================
+   Sourced from the Figma homepage design (node 4137:635).
+   This is your control panel: everything on the site pulls its
+   color, type, and spacing from the variables below.
+   ============================================================ */
+
+:root {
+
+  /* ---------- COLOR (from Figma) ---------- */
+  --color-bg:          #FFF8E6;  /* warm cream/butter — page background */
+  --color-ink:         #2D1A0A;  /* darkest brown — "Hi girly," CTA button bg */
+  --color-heading:     #68370E;  /* rich brown — main headline */
+  --color-gold:        #F5D991;  /* soft gold — CTA button text */
+  --color-cream:       #FFFDF7;  /* lighter surface — cards on camera/result screens */
+  --color-line:        #EADFC4;  /* hairline borders, dividers */
+
+  /* ---------- TYPE ---------- */
+  --font-display: 'Fraunces', Georgia, serif;          /* headline, marquee, quote — italic variable serif */
+  --font-body:    'Instrument Sans', system-ui, sans-serif; /* body copy, UI labels */
+  --font-mono:    'Space Mono', 'Courier New', monospace;   /* countdown numbers, step labels */
+
+  /* Note: Fraunces' custom SOFT/WONK axes aren't reliably served by
+     Google Fonts, so the italic weight + style alone carry the
+     character here instead of font-variation-settings. */
+
+  --size-eyebrow: 15px;   /* "Hi girly," — other text */
+  --size-hero:    50px;   /* main headline — heading */
+  --size-h2:      25px;
+  --size-body:    15px;
+  --size-small:   15px;
+  --size-count:   clamp(4rem, 18vw, 9rem); /* countdown digit size */
+  --size-cta:     15px;   /* homepage CTA */
+  --size-cta-page: 15px;  /* Camera/Frame/Print/Pickup CTA */
+  --size-heading: 25px;   /* shared: page titles/quotes on Camera/Frame/Print/Pickup */
+  --size-other:   15px;   /* shared: labels, cancel, status, side text, swatch names */
+
+  --tracking-tight: -0.01em;
+  --tracking-wide:  0.06em;
+
+  /* ---------- SPACE / SHAPE ---------- */
+  --space-1: 0.5rem;
+  --space-2: 1rem;
+  --space-3: 1.5rem;
+  --space-4: 2.5rem;
+  --space-5: 4rem;
+  --space-6: 6rem;
+
+  --radius-sm: 10px;
+  --radius-md: 18px;
+  --radius-lg: 28px;
+  --radius-pill: 999px;
+
+  --shadow-card: 0 18px 40px -18px rgba(45, 26, 10, 0.35);
+  --shadow-soft: 0 8px 20px -10px rgba(45, 26, 10, 0.25);
+
+  /* the CTA "step" as it sits on the booth image */
+  --cta-bg: var(--color-ink);
+  --cta-text: var(--color-gold);
+
+  /* ---------- FRAME (final composed photo strip) ---------- */
+  --frame-bg:      var(--color-cream);
+  --frame-border:  var(--color-heading);
+  --frame-caption: var(--color-ink);
+  --frame-accent:  var(--color-heading);
+
+  /* ---------- MOTION ---------- */
+  --ease-snap: cubic-bezier(0.16, 1, 0.3, 1);
+  --ease-curtain: cubic-bezier(0.65, 0, 0.35, 1);
+  --duration-fast: 180ms;
+  --duration-med: 420ms;
+  --duration-curtain: 340ms;
+}
